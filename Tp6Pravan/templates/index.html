@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste des personnes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Points</th>
+          <th>Select</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in persons %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ p.nom }}</td>
+          <td>{{ p.prenom }}</td>
+          <td>{{ p.points }}</td>
+          <td><input type="checkbox" class="chk" name="select" value="{{ loop.index }}"></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5" class="summary">
+            <div class="summary-inner">
+              <span>{{ lignes }} ligne(s)</span>
+              <span>Total point(s)= {{ points }}</span>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="buttonbar">
+      <a class="btn btn-console" href="{{ url_for('data_json') }}">Console Tableau</a>
+      <a class="btn btn-delete" href="{{ url_for('form_delete') }}">Supprimer</a>
+      <a class="btn btn-add" href="{{ url_for('form_add') }}">Ajouter</a>
+    </div>
+  </div>
+</body>
+</html>

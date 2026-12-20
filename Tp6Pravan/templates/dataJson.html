@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Console Tableau (JSON)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <pre id="json">{{ data_json }}</pre>
+
+    <div class="buttonbar">
+      <a class="btn btn-blue btn-lg" href="{{ url_for('index') }}">Retour</a>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+    var data = JSON.parse(document.getElementById("json").textContent);
+    console.log(data);
+    console.log(JSON.stringify(data));
+  </script>
+</body>
+</html>
